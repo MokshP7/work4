@@ -1,25 +1,31 @@
-import logo from './logo.svg';
-import './App.css';
+import React from "react";
 
-function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
+class Student extends React.Component {
+  constructor(props) {
+    super(props);
+    this.state = {
+      chocolate: "Dark Chocolate",
+      solids: "cocoa",
+    };
+  }
+  favoritechocolate = () => {
+    this.setState({ favorite_chocolate: "White Chocolate" });
+  }
+
+ }
+ favoritesolids = () => {
+   this.setState({ favorite_solids: "milk" });
+ }
+  render() {
+    return (
+      <div>
+        <h1>Chocolate Details</h1>
+        <p>Chocolate Ingredients for {this.state.chocolate} cocoa butter, sugar and {this.state.solids}.</p>
+        <button type="button" onClick={this.favoritechocolate}>Click me </button>
+        <button type="button" onClick={this.favoritesolids}>Click me </button>
+      </div>
+    );
+  }
 }
 
-export default App;
+export default Student;
